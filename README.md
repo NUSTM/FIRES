@@ -11,11 +11,9 @@ Emotional Support Conversation (ESC) systems aim to alleviate user distress. How
 
 ## 📂 Data Preparation
 
-Based on the timestamps provided by the [MESC](https://github.com/chuyq/MESC) dataset, we extract video clips from raw episodes of *In Treatment* via FFmpeg. We concatenate consecutive utterances from the same speaker to consolidate their conversational turns, and designate each therapist's turn as the target response for a instance, with preceding utterances serving as the conversation history.
+Based on the timestamps provided by the [MESC](https://github.com/chuyq/MESC) dataset, we extract video clips from raw episodes of *In Treatment* via [FFmpeg](https://trac.ffmpeg.org/wiki/FilteringGuide#Escapingcharacters): `ffmpeg -i {video_file} -vf select='eq(pict_type\,I)' -vsync vfr -f image2 frame_%d.png`. We concatenate consecutive utterances from the same speaker to consolidate their conversational turns, and designate each therapist's turn as the target response for a instance, with preceding utterances serving as the conversation history.
 
 The processed data files for training and inference are located in the `⁠data/` folder. 
-
-Specifically, we extract the video clips using the following [FFmpeg](https://trac.ffmpeg.org/wiki/FilteringGuide#Escapingcharacters) command: `ffmpeg -i {video_file} -vf select='eq(pict_type\,I)' -vsync vfr -f image2 frame_%d.png`
 
 ## 🏋️ Training & Evaluation  
 - Backbone: [Qwen2.5-VL-7B-Instruct](https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct)
